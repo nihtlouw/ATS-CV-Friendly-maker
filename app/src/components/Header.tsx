@@ -18,11 +18,12 @@ function MenuItem({ icon: Icon, label, onClick, danger }: {
   );
 }
 
-export function Header({ resumeName, saveState, onPrint, onUseSample, onStartBlank,
+export function Header({ resumeName, saveState, onPrint, onSaveNow, onUseSample, onStartBlank,
   profiles, onSaveProfile, onLoadProfile, onDeleteProfile }: {
   resumeName: string;
   saveState: "saved" | "saving" | "error";
   onPrint: () => void;
+  onSaveNow: () => void;
   onUseSample: () => void;
   onStartBlank: () => void;
   profiles: CvProfile[];
@@ -66,6 +67,10 @@ export function Header({ resumeName, saveState, onPrint, onUseSample, onStartBla
             <span className={cn("h-1.5 w-1.5 rounded-full", saveState === "error" ? "bg-[#9c4b31]" : saveState === "saved" ? "bg-forest" : "bg-[#ab8346]")} />
             {saveState === "saved" ? "Saved on this device" : saveState === "error" ? "Not saved" : "Saving…"}
           </span>
+          <button type="button" onClick={onSaveNow} title="Immediately save your current draft on this device."
+            className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-line bg-white px-3 text-[13px] font-semibold text-ink transition hover:bg-paper sm:px-4">
+            <Save className="h-4 w-4" /><span className="hidden sm:inline">Save now</span><span className="sm:hidden">Save</span>
+          </button>
           <button type="button" onClick={onPrint} title="Opens the print dialog. Choose Save as PDF."
             className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-forest px-3 text-[13px] font-semibold text-white transition hover:bg-forest-2 sm:px-4">
             <Download className="h-4 w-4" /><span>Save PDF</span>
