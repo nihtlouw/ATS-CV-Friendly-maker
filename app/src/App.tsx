@@ -213,6 +213,20 @@ export default function App() {
     }, 90);
   }, []);
 
+  const handleSaveNow = useCallback(() => {
+    try {
+      window.localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({ resume, design, jobDescription } satisfies AppState),
+      );
+      setSaveState("saved");
+      showToast("Draft saved on this device.");
+    } catch {
+      setSaveState("error");
+      showToast("Could not save draft. Browser storage may be full or unavailable.");
+    }
+  }, [resume, design, jobDescription, showToast]);
+
   const handlePrint = useCallback(() => {
     const previousTitle = document.title;
     document.title = `${slug(resume.name).replace(/-/g, " ").replace(/\b\w/g, (m) => m.toUpperCase())} — CV`;
@@ -324,6 +338,7 @@ export default function App() {
         resumeName={resume.name}
         saveState={saveState}
         onPrint={handlePrint}
+        onSaveNow={handleSaveNow}
         onUseSample={handleUseSample}
         onStartBlank={() => setConfirmBlank(true)}
         profiles={profiles}
